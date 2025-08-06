@@ -1,0 +1,9 @@
+#!/bin/bash
+# Set up Azure Monitor alerts for RU consumption
+
+az monitor metrics alert create \
+  --name ru-alert \
+  --resource-group <resource-group> \
+  --scopes /subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.DocumentDB/databaseAccounts/<cosmos-account> \
+  --condition "avg TotalRequestUnits > 1000000" \
+  --action <action-group-id>
